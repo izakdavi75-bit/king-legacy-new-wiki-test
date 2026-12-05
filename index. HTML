@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Legacy — Codes & Wiki</title>
+<style>
+  :root {
+    --bg: #0a0d12;
+    --bg-alt: #10151d;
+    --panel: #151c26;
+    --border: #232d3a;
+    --text: #e6e9ee;
+    --muted: #8892a0;
+    --gold: #d4a93c;
+    --gold-soft: #f0c85a;
+    --red: #c0392b;
+    --green: #3fbf7f;
+    --blue: #4fa8e0;
+    --purple: #b06ce0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Roboto, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { color: var(--gold-soft); }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,13,18,.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .logo { font-size: 1.1rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 20px; font-size: .86rem; }
+  .nav-links a { color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212,169,60,.13), transparent 55%),
+      linear-gradient(180deg, var(--bg-alt), var(--bg));
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 26px; font-size: 1rem; }
+  .badge {
+    display: inline-block; font-size: .72rem; text-transform: uppercase;
+    letter-spacing: 1px; font-weight: 700;
+    background: rgba(212,169,60,.12); color: var(--gold);
+    border: 1px solid rgba(212,169,60,.3);
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 18px;
+  }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 8px;
+    font-weight: 700; font-size: .9rem; text-transform: uppercase;
+    letter-spacing: 1px; cursor: pointer; border: none;
+    transition: transform .12s, opacity .15s;
+  }
+  .btn:hover { transform: translateY(-2px); opacity: .9; }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #14100a; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); margin-left: 10px; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* SECTIONS */
+  section { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
+  .section-head { margin-bottom: 30px; }
+  .section-head h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: .5px; margin-bottom: 6px; }
+  .section-head h2::before {
+    content: ""; display: inline-block; width: 6px; height: 21px;
+    background: var(--gold); margin-right: 12px; vertical-align: middle; border-radius: 2px;
+  }
+  .section-head p { color: var(--muted); font-size: .9rem; }
+
+  /* CODES */
+  .codes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .code-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    transition: border-color .15s;
+  }
+  .code-card:hover { border-color: var(--gold); }
+  .code-info .code { font-family: "Consolas", monospace; font-size: 1rem; font-weight: 700; color: var(--gold); letter-spacing: .8px; }
+  .code-info .reward { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+  .copy-btn {
+    background: var(--bg-alt); border: 1px solid var(--border); color: var(--muted);
+    padding: 7px 13px; border-radius: 6px; font-size: .75rem; font-weight: 600;
+    text-transform: uppercase; cursor: pointer; transition: all .15s; white-space: nowrap;
+  }
+  .copy-btn:hover { background: var(--gold); color: #14100a; border-color: var(--gold); }
+  .copy-btn.copied { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* WIKI TABS */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .tab-btn {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 9px 18px; border-radius: 24px; font-size: .84rem; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+  }
+  .tab-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .tab-btn.active { background: var(--gold); border-color: var(--gold); color: #14100a; }
+  .tab-panel { display: none; animation: fadeIn .2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* CARDS / GRIDS */
+  .wiki-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .wiki-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; position: relative; overflow: hidden;
+  }
+  .wiki-card::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .wiki-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .wiki-card .sub { font-size: .78rem; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .wiki-card ul { list-style: none; font-size: .86rem; }
+  .wiki-card li { padding: 5px 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 10px; color: var(--muted); }
+  .wiki-card li:last-child { border-bottom: none; }
+  .wiki-card li strong { color: var(--text); font-weight: 600; text-align: right; }
+  .tag {
+    display: inline-block; font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .8px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px;
+  }
+  .tag-sword { background: rgba(231,76,60,.15); color: #e74c3c; }
+  .tag-fruit { background: rgba(176,108,224,.16); color: var(--purple); }
+  .tag-gun { background: rgba(79,168,224,.15); color: var(--blue); }
+  .tag-race { background: rgba(63,191,127,.14); color: var(--green); }
+
+  /* TIER LIST */
+  .tier { display: flex; align-items: stretch; margin-bottom: 8px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .tier-label { flex: 0 0 64px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.25rem; color: #14100a; }
+  .tier-items { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--panel); }
+  .fruit { background: var(--bg-alt); border: 1px solid var(--border); padding: 5px 11px; border-radius: 20px; font-size: .8rem; cursor: default; transition: transform .12s, border-color .15s; }
+  .fruit:hover { transform: scale(1.06); border-color: var(--gold); }
+  .tier-s .tier-label { background: #e74c3c; }
+  .tier-a .tier-label { background: #e67e22; }
+  .tier-b .tier-label { background: #f1c40f; }
+  .tier-c .tier-label { background: #3498db; }
+  .tier-d .tier-label { background: #7f8c8d; }
+
+  /* BOSS TABLE */
+  .boss-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .boss-table th { text-align: left; color: var(--gold); font-weight: 700; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: .76rem; text-transform: uppercase; letter-spacing: .8px; }
+  .boss-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); color: var(--muted); }
+  .boss-table td:first-child { color: var(--text); font-weight: 600; }
+  .boss-table tr:hover td { background: rgba(212,169,60,.04); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); text-align: center; padding: 32px 20px; color: var(--muted); font-size: .8rem; }
+  footer .logo { display: block; margin-bottom: 8px; }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding: 56px 20px 44px; }
+    .btn-ghost { margin: 10px 0 0 0; display: block; }
+    .boss-table { font-size: .76rem; }
+    .boss-table th, .boss-table td { padding: 7px 5px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">KING<span>LEGACY</span></div>
+    <div class="nav-links">
+      <a href="#codes">Codes</a>
+      <a href="#wiki">Wiki</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="badge">Atualizado — Update 11 Part 1 · Dez 2026</div>
+  <h1>Codes & <span>Wiki Completa</span></h1>
+  <p>Tudo que você precisa para dominar King Legacy: codes ativos, tier list de frutas, guia de espadas, estilos de luta, raças, bosses e progressão pelos três mares.</p>
+  <a href="#codes" class="btn btn-gold">Ver Codes</a>
+  <a href="#wiki" class="btn btn-ghost">Abrir Wiki</a>
+</div>
+
+<!-- ============ CODES ============ -->
+<section id="codes">
+  <div class="section-head">
+    <h2>Codes Ativos</h2>
+    <p>13 codes funcionando (verificados nov/2026). Clique para copiar. Resgate no jogo: Menu → Shop → caixa "Enter Code". Codes diferenciam maiúsculas de minúsculas.</p>
+  </div>
+  <div class="codes-grid" id="codesGrid"></div>
+</section>
+
+<!-- ============ WIKI ============ -->
+<section id="wiki">
+  <div class="section-head">
+    <h2>Wiki</h2>
+    <p>Guia completo por categoria — navegue pelas abas.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="tab-frutas">Frutas</button>
+    <button class="tab-btn" data-tab="tab-espadas">Espadas</button>
+    <button class="tab-btn" data-tab="tab-estilos">Estilos de Luta</button>
+    <button class="tab-btn" data-tab="tab-racas">Raças</button>
+    <button class="tab-btn" data-tab="tab-bosses">Bosses</button>
+    <button class="tab-btn" data-tab="tab-progressao">Progressão</button>
+    <button class="tab-btn" data-tab="tab-dicas">Dicas</button>
+  </div>
+
+  <!-- FRUTAS -->
+  <div id="tab-frutas" class="tab-panel active">
+    <div class="wiki-grid">
+      <div class="wiki-card">
+        <span class="tag tag-fruit">Visão Geral</span>
+        <h3>Frutas do Diabo</h3>
+        <div class="sub">45 frutas no jogo · 3 tipos · 5 raridades</div>
+        <ul>
+          <li><span>Tipo</span><strong>Logia · Paramecia · Zoan</strong></li>
+          <li><span>Raridade</span><strong>Comum → Mítica</strong></li>
+          <li><span>Efeito</span><strong>Não pode nadar</strong></li>
+          <li><span>Level cap atual</span><strong>5.450</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-fruit">Obtenção</span>
+        <h3>Como conseguir</h3>
+        <div class="sub">4 métodos principais</div>
+        <ul>
+          <li><span>Fruit Dealer</span><strong>50k–5M Beli</strong></li>
+          <li><span>Ground Spawn</span><strong>a cada 60 min</strong></li>
+          <li><span>Boss Drop</span><strong>2–5% de chance</strong></li>
+          <li><span>Gacha Spinner</span><strong>75 Robux (S ~3%)</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-fruit">S-Tier</span>
+        <h3>Melhores Frutas</h3>
+        <div class="sub">Consenso pós-Update 11</div>
+        <ul>
+          <li><span>Tree</span><strong>Farm & Boss</strong></li>
+          <li><span>Dough V2</span><strong>PvP combos</strong></li>
+          <li><span>Demon</span><strong>PvP pressão</strong></li>
+          <li><span>Magma V2</span><strong>DPS sustentado</strong></li>
+          <li><span>Phoenix</span><strong>Solo boss / cura</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 14px;font-size:1.1rem;color:var(--gold);">Tier List — Frutas (Update 11 Part 1)</h3>
+    <div id="tierContainer"></div>
+  </div>
+
+  <!-- ESPADAS -->
+  <div id="tab-espadas" class="tab-panel">
+    <div class="wiki-grid">
+      <div class="wiki-card">
+        <span class="tag tag-sword">Visão Geral</span>
+        <h3>Espadas</h3>
+        <div class="sub">60 espadas · 2 skills cada</div>
+        <ul>
+          <li><span>Raridade</span><strong>Comum → Mítica</strong></li>
+          <li><span>Upgrade</span><strong>Blacksmith até +3</strong></li>
+          <li><span>Pedras</span><strong>Efeitos permanentes</strong></li>
+          <li><span>Tipos</span><strong>PvE e PvP</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-sword">Destaque</span>
+        <h3>Void Blade</h3>
+        <div class="sub">Update 10 · 10% drop</div>
+        <ul>
+          <li><span>Status</span><strong>Melhor espada do jogo</strong></li>
+          <li><span>Dano</span><strong>+15% vs anterior</strong></li>
+          <li><span>Origem</span><strong>Drop de boss endgame</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-sword">Farming</span>
+        <h3>Espadas iniciais úteis</h3>
+        <div class="sub">Primeiro Mar</div>
+        <ul>
+          <li><span>Tashi's Blade</span><strong>Drop: Tashi (Lv30)</strong></li>
+          <li><span>Shark Blade</span><strong>Drop: Shark Man (Lv230)</strong></li>
+          <li><span>Gold Spear</span><strong>Drop: Dory (Lv350)</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTILOS -->
+  <div id="tab-estilos" class="tab-panel">
+    <div class="wiki-grid">
+      <div class="wiki-card">
+        <span class="tag tag-gun">Visão Geral</span>
+        <h3>Fighting Styles</h3>
+        <div class="sub">10 estilos no jogo</div>
+        <ul>
+          <li><span>Origem</span><strong>Teachers / quests</strong></li>
+          <li><span>Troca</span><strong>Menu de status</strong></li>
+          <li><span>V2</span><strong>Rotas endgame</strong></li>
+          <li><span>Foco</span><strong>Dano corpo a corpo</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-gun">Destaque</span>
+        <h3>Godhuman</h3>
+        <div class="sub">Endgame · Terceiro Mar</div>
+        <ul>
+          <li><span>Uso</span><strong>Combos PvP</strong></li>
+          <li><span>Requer</span><strong>Estilos anteriores dominados</strong></li>
+          <li><span>Sinergia</span><strong>Sword / Fruit builds</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-gun">Destaque</span>
+        <h3>Electric Claw</h3>
+        <div class="sub">Meta PvP</div>
+        <ul>
+          <li><span>Uso</span><strong>Sword main</strong></li>
+          <li><span>Vantagem</span><strong>Alcance + dano</strong></li>
+          <li><span>Combina com</span><strong>Dark Blade / CDK</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAÇAS -->
+  <div id="tab-racas" class="tab-panel">
+    <div class="wiki-grid">
+      <div class="wiki-card">
+        <span class="tag tag-race">Sistema</span>
+        <h3>Raças</h3>
+        <div class="sub">Human · Fish · Mink · Cyborg · Angel</div>
+        <ul>
+          <li><span>Reroll</span><strong>Hector · 35 Gems</strong></li>
+          <li><span>Upgrades</span><strong>V2 e V3</strong></li>
+          <li><span>Bônus</span><strong>Passivos permanentes</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-race">PvP</span>
+        <h3>Angel V3</h3>
+        <div class="sub">Melhor raça PvP</div>
+        <ul>
+          <li><span>Efeito</span><strong>Imunidade + ataque</strong></li>
+          <li><span>Uso</span><strong>Bounty hunting</strong></li>
+          <li><span>Fraqueza</span><strong>Depende de build</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-race">Farm</span>
+        <h3>Fishman V2</h3>
+        <div class="sub">Melhor raça de farm</div>
+        <ul>
+          <li><span>Vantagem</span><strong>Regen na água</strong></li>
+          <li><span>Uso</span><strong>Sea Kings / Hydras</strong></li>
+          <li><span>PvP</span><strong>2ª melhor V2</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOSSES -->
+  <div id="tab-bosses" class="tab-panel">
+    <div class="section-head" style="margin-bottom:18px;">
+      <h3 style="font-size:1.1rem;color:var(--gold);">Bosses — Primeiro Mar (exemplos)</h3>
+      <p style="color:var(--muted);font-size:.84rem;">100 bosses no total. Estes são os da rota principal inicial.</p>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="boss-table">
+        <thead><tr><th>Boss</th><th>Nível</th><th>Local</th><th>Como lutar</th><th>Drop</th></tr></thead>
+        <tbody id="bossBodyFirstSea"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROGRESSÃO -->
+  <div id="tab-progressao" class="tab-panel">
+    <div class="wiki-grid">
+      <div class="wiki-card">
+        <span class="tag tag-gun">Estrutura</span>
+        <h3>Três Mares</h3>
+        <div class="sub">Level 0 → 5.450</div>
+        <ul>
+          <li><span>1º Mar</span><strong>0 – 2.250</strong></li>
+          <li><span>2º Mar</span><strong>2.250 – 4.000</strong></li>
+          <li><span>3º Mar</span><strong>4.000 – 5.450</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-gun">Stats</span>
+        <h3>Distribuição de Pontos</h3>
+        <div class="sub">3 pontos por nível</div>
+        <ul>
+          <li><span>Foco</span><strong>1 dano + Defesa</strong></li>
+          <li><span>Fruit</span><strong>Se usa fruta</strong></li>
+          <li><span>Sword</span><strong>Se usa espada</strong></li>
+          <li><span>Melee</span><strong>Se usa estilo</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-gun">Moedas</span>
+        <h3>Beli & Gems</h3>
+        <div class="sub">Duas economias</div>
+        <ul>
+          <li><span>Beli</span><strong>Quests / bosses</strong></li>
+          <li><span>Gems</span><strong>Reroll / gacha / awakening</strong></li>
+          <li><span>Uso ideal</span><strong>Não gaste em fruta fraca</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DICAS -->
+  <div id="tab-dicas" class="tab-panel">
+    <div class="wiki-grid">
+      <div class="wiki-card">
+        <span class="tag tag-gun">Farm</span>
+        <h3>Leveling Rápido</h3>
+        <div class="sub">O básico que funciona</div>
+        <ul>
+          <li><span>Sempre</span><strong>Quest ativa da ilha</strong></li>
+          <li><span>Foco</span><strong>Uma fonte de dano</strong></li>
+          <li><span>Boost</span><strong>Empilhe codes 2x EXP</strong></li>
+          <li><span>Compasso</span><strong>Aponta próxima ilha</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-gun">Economia</span>
+        <h3>Não desperdice</h3>
+        <div class="sub">Erros comuns de iniciante</div>
+        <ul>
+          <li><span>Fruta</span><strong>Não coma a primeira comum</strong></li>
+          <li><span>Beli</span><strong>Guarde para fruta real</strong></li>
+          <li><span>Stats</span><strong>Não espalhe em 3 tipos</strong></li>
+          <li><span>Spawn</span><strong>Defina em toda ilha nova</strong></li>
+        </ul>
+      </div>
+      <div class="wiki-card">
+        <span class="tag tag-gun">Awakening</span>
+        <h3>Despertar</h3>
+        <div class="sub">Requisitos por fruta</div>
+        <ul>
+          <li><span>Base</span><strong>Fruta física + Gems</strong></li>
+          <li><span>Materiais</span><strong>Boss / ilha específica</strong></li>
+          <li><span>Exemplo Ice</span><strong>Ice Crystal · Azlan</strong></li>
+          <li><span>Exemplo Magma</span><strong>Magma Crystal · Volcano</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">
